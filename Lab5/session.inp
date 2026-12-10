@@ -1,0 +1,20 @@
+# Запись истории команд начата 2026-11-28 15:47
+# Запись истории команд текущей сессии.  Учтите, что для запуска
+# этих команд в скрипте, возможно, придется внести некоторые изменения.
+open D:\study\SAD\SAD\Lab5\LAB_RAB_5_DATA.xlsx
+# модель 1
+ols Y 0 X1
+# модель 2
+ols Y X1
+# модель 1
+series uhat1 = $uhat
+# модель 3
+ols Y 0 X2
+# модель 4
+ols Y 0 X2 X1
+modtest --breusch-pagan
+modtest --white
+modtest --white-nocross
+modtest --breusch-pagan --robust
+modtest --normality
+modtest --normality

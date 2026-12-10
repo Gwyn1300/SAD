@@ -150,13 +150,31 @@ import numpy as np
 import matplotlib.pyplot as plt
 from scipy import stats
 
-n = 5000
+n = 300
 x = stats.t.rvs(df=df_student, size=n)
 
-counts, edges = np.histogram(x, bins=15)
+counts, edges = np.histogram(x, bins='sturges')
 
-F = stats.norm.cdf(edges, loc=0, scale=1)
+print(f"до группировки {counts}")
+# Границы интервалов
+edges_ext = edges.copy()
+
+# Учитываем теоретические хвосты
+edges_ext[0] = -np.inf
+edges_ext[-1] = np.inf
+
+print (edges_ext, edges_ext)
+
+# Теоретические частоты
+F = stats.norm.cdf(edges_ext, loc=np.mean(x), scale=np.std(x, ddof=1))
+print(F)
+
 expected = n * np.diff(F)
+
+print(f"Теоретические частоты{expected}")
+
+print("Сумма O_i:", counts.sum())
+print("Сумма E_i:", expected.sum())
 
 def merge_small_bins(observed, expected, edges, min_count=5):
     observed = list(observed)
@@ -214,6 +232,8 @@ stat_chi2, p_chi2 = stats.chisquare(
     ddof=2
 )
 
+print(sum(new_counts))
+print(sum(new_expected))
 print(f"\nСтатистика Хи-квадрат: {stat_chi2:.4f}")
 print(f"p-value: {p_chi2:.6f}")
 
