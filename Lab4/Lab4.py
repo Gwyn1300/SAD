@@ -8,7 +8,7 @@ from scipy.stats import norm
 import os
 
 print(os.getcwd())
-path="D:\\study\\SAD\\SAD\\Lab4"
+path="C:\\dont_system\\study\\SAD\\Lab4"
 os.chdir(path)
 os.getcwd()
 
@@ -66,8 +66,7 @@ print(T)
 print(f"pval2 = {t_stat}")
 print(f"pval2 = {p_val}")
 #приняли H2
-'''
+
 (t_stat, p_val) = stats.ttest_ind(X,Y, alternative="greater")
 print(f"pval = {t_stat}")
 print(f"pval = {p_val}")
-'''

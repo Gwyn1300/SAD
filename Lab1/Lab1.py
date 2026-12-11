@@ -3,7 +3,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 import seaborn as sns
 
-def mean(x):# среднее
+def mean(x):
     mean_value = 0 
     for i in x:
         mean_value+=i
@@ -11,7 +11,7 @@ def mean(x):# среднее
     mean_value/=len(x)
     return mean_value
 
-def var(x):# дисперсия
+def var(x):
     mean_value = mean(x)
     dispersion = 0 
     for i in x:
